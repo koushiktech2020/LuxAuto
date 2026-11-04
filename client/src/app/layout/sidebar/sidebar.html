@@ -1,0 +1,37 @@
+<div class="brand">
+  <span class="logo"><app-icon name="logo" [size]="26" [strokeWidth]="1.5" /></span>
+  <span class="brand-name label">LuxAuto</span>
+  <button
+    type="button"
+    class="collapse"
+    [attr.aria-label]="collapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+    [attr.aria-expanded]="!collapsed()"
+    (click)="toggle.emit()"
+  >
+    <app-icon name="chevronsLeft" [size]="18" />
+  </button>
+</div>
+
+<nav aria-label="Main menu">
+  <p class="section label">MAIN MENU</p>
+  @for (item of mainNav(); track item.path) {
+    <a class="link" [routerLink]="['/', item.path]" routerLinkActive="active" [title]="item.label">
+      <app-icon [name]="item.icon" [size]="18" />
+      <span class="label">{{ item.label }}</span>
+    </a>
+  }
+</nav>
+
+<nav class="bottom" aria-label="Settings">
+  <p class="section label">SETTINGS</p>
+  @for (item of settingsNav(); track item.path) {
+    <a class="link" [routerLink]="['/', item.path]" routerLinkActive="active" [title]="item.label">
+      <app-icon [name]="item.icon" [size]="18" />
+      <span class="label">{{ item.label }}</span>
+    </a>
+  }
+  <button type="button" class="link logout" title="Logout" (click)="session.requestLogout()">
+    <app-icon name="logout" [size]="18" />
+    <span class="label">Logout</span>
+  </button>
+</nav>

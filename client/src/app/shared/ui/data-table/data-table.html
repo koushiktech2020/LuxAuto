@@ -1,0 +1,153 @@
+<app-panel [title]="title()">
+  <span panel-actions class="count">{{ count() }} total</span>
+
+  @if (showFilter() || showSearch()) {
+    <div class="toolbar">
+      @if (showFilter()) {
+        <app-segmented label="Filter" [options]="filterOptions()" [(value)]="filter" />
+      }
+      @if (showSearch()) {
+        <label class="search">
+          <app-icon name="search" [size]="15" />
+          <input
+            type="search"
+            placeholder="Search..."
+            aria-label="Search table"
+            [value]="query()"
+            (input)="onSearch($any($event.target).value)"
+          />
+        </label>
+      }
+    </div>
+  }
+
+  <div class="scroll" [class.loading]="loading()" [attr.aria-busy]="loading()">
+    <table>
+      <thead>
+        <tr>
+          @for (col of columns(); track col.key) {
+            <th scope="col" [class.end]="col.align === 'end'">{{ col.label }}</th>
+          }
+          @if (editable() || deletable()) {
+            <th scope="col" class="end action"><span class="sr-only">Actions</span></th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of pageRows(); track row) {
+          <tr>
+            @for (col of columns(); track col.key) {
+              <td [class.end]="col.align === 'end'">
+                @switch (col.type ?? 'text') {
+                  @case ('user') {
+                    <div class="user">
+                      <app-avatar [name]="text(row, col.key)" [size]="30" />
+                      <div>
+                        <div class="strong">{{ text(row, col.key) }}</div>
+                        @if (col.subKey) {
+                          <div class="sub">{{ text(row, col.subKey) }}</div>
+                        }
+                      </div>
+                    </div>
+                  }
+                  @case ('title') {
+                    <div class="strong">{{ text(row, col.key) }}</div>
+                    @if (col.subKey) {
+                      <div class="sub">{{ text(row, col.subKey) }}</div>
+                    }
+                  }
+                  @case ('currency') {
+                    <span [class.negative]="num(row, col.key) < 0">
+                      {{ num(row, col.key) | currency: 'USD' : 'symbol' : '1.0-0' }}
+                    </span>
+                  }
+                  @case ('number') {
+                    {{ num(row, col.key) | number }}
+                  }
+                  @case ('status') {
+                    <app-badge [tone]="tone(row, col.key)">{{ text(row, col.key) }}</app-badge>
+                  }
+                  @case ('date') {
+                    <span class="sub">{{ text(row, col.key) | date: 'dd MMM yyyy' }}</span>
+                  }
+                  @case ('datetime') {
+                    <span class="sub">{{ text(row, col.key) | date: 'dd MMM yyyy, HH:mm' }}</span>
+                  }
+                  @case ('relative') {
+                    <span class="sub" [title]="text(row, col.key) | date: 'medium'">{{
+                      ago(text(row, col.key))
+                    }}</span>
+                  }
+                  @case ('muted') {
+                    <span class="sub">{{ text(row, col.key) }}</span>
+                  }
+                  @default {
+                    {{ text(row, col.key) }}
+                  }
+                }
+              </td>
+            }
+            @if (editable() || deletable()) {
+              <td class="end action">
+                <div class="row-actions">
+                  @if (editable()) {
+                    <button
+                      type="button"
+                      class="icon-btn"
+                      aria-label="Edit"
+                      [title]="rowLocked()(row) ? lockedTitle() : 'Edit'"
+                      [disabled]="rowLocked()(row)"
+                      (click)="edit.emit(row)"
+                    >
+                      <app-icon name="edit" [size]="14" />
+                    </button>
+                  }
+                  @if (deletable()) {
+                    <button
+                      type="button"
+                      class="icon-btn danger"
+                      aria-label="Delete"
+                      [title]="rowLocked()(row) ? lockedTitle() : 'Delete'"
+                      [disabled]="rowLocked()(row)"
+                      (click)="remove.emit(row)"
+                    >
+                      <app-icon name="trash" [size]="14" />
+                    </button>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (count() === 0 && !loading()) {
+      <p class="empty">No results match your search.</p>
+    }
+  </div>
+
+  <footer class="pager">
+    <span class="sub">Showing {{ range().start }}–{{ range().end }} of {{ range().total }}</span>
+    <div class="pager-buttons">
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="Previous page"
+        [disabled]="page() === 0"
+        (click)="move(-1)"
+      >
+        <app-icon name="chevronLeft" [size]="16" />
+      </button>
+      <span class="sub">{{ page() + 1 }} / {{ pageCount() }}</span>
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="Next page"
+        [disabled]="page() >= pageCount() - 1"
+        (click)="move(1)"
+      >
+        <app-icon name="chevronRight" [size]="16" />
+      </button>
+    </div>
+  </footer>
+</app-panel>

@@ -1,0 +1,21 @@
+<button
+  type="button"
+  class="icon-btn"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="label()"
+  (click)="toggle()"
+>
+  <app-icon name="more" [size]="16" [strokeWidth]="3" />
+</button>
+
+@if (open()) {
+  <div class="menu" role="menu" [attr.aria-label]="label()">
+    @for (action of actions(); track action.id) {
+      <button type="button" role="menuitem" (click)="choose(action)">
+        <app-icon [name]="action.icon" [size]="16" />
+        {{ action.label }}
+      </button>
+    }
+  </div>
+}

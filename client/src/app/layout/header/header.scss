@@ -1,0 +1,384 @@
+:host {
+  position: relative;
+  z-index: 20; /* dropdowns must float above the page content */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--topbar-height, 74px);
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--chrome-bg);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.anchor {
+  position: relative;
+}
+
+.search-anchor {
+  min-width: 0;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 14px;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+
+  &:focus-within {
+    border-color: var(--accent);
+  }
+
+  input {
+    width: 190px;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 0.8rem;
+  }
+
+  button {
+    padding: 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.75rem;
+
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+}
+
+.bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--accent);
+  }
+
+  .count {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.65rem;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--surface-2);
+  }
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.82rem;
+  white-space: nowrap;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--accent);
+  }
+
+  .caret {
+    color: var(--text-muted);
+  }
+}
+
+/* Dropdown panels */
+.menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 30;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface-1);
+  box-shadow: var(--shadow);
+  animation: drop 0.16s ease-out;
+}
+
+.notifications {
+  width: min(360px, calc(100vw - 32px));
+}
+
+.menu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+
+  h2 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font-size: 0.76rem;
+
+  &:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+  &:disabled {
+    color: var(--text-muted);
+    cursor: default;
+  }
+}
+
+.notifications ul {
+  display: grid;
+  gap: 5px; /* breathing room between notification cards */
+  max-height: 380px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &.unread {
+    background: var(--accent-soft);
+  }
+}
+
+.n-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-hover);
+  color: var(--accent-text);
+}
+
+.n-body {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.n-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.n-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.n-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.n-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.results {
+  display: grid;
+  gap: 2px;
+  left: 0;
+  right: auto;
+  width: max(100%, 340px);
+  max-height: 380px;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--surface-hover);
+  }
+
+  .n-title,
+  .n-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kind {
+    flex: none;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+}
+
+.empty {
+  margin: 0;
+  padding: 28px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.account {
+  display: grid;
+  gap: 2px;
+  width: 244px;
+  padding: 8px;
+
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 12px;
+  }
+  .who-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .who-mail {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.84rem;
+    text-align: left;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--surface-hover);
+    }
+  }
+
+  .danger {
+    color: var(--danger);
+  }
+
+  hr {
+    width: 100%;
+    margin: 6px 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .search input {
+    width: 110px;
+  }
+}
+
+@media (max-width: 860px) {
+  :host {
+    padding-inline: 14px;
+  }
+  .search button,
+  .profile .name,
+  .profile .caret {
+    display: none;
+  }
+  .profile {
+    padding-right: 4px;
+  }
+}
+
+@media (max-width: 600px) {
+  .search {
+    display: none;
+  }
+}

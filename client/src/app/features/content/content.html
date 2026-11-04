@@ -1,0 +1,116 @@
+<div class="page">
+  <app-page-toolbar subtitle="Banners, articles and pages that power the public website.">
+    <button type="button" class="btn" [disabled]="refreshing()" (click)="refresh()">
+      <span class="spin-slot" [class.spin]="refreshing()">
+        <app-icon name="refresh" [size]="15" />
+      </span>
+      Refresh
+    </button>
+    <button type="button" class="btn btn-primary" (click)="creating.set(true)">
+      <app-icon name="plus" [size]="15" /> New content
+    </button>
+  </app-page-toolbar>
+
+  <section class="stats-row" aria-label="Content summary">
+    @for (card of stats.value() ?? []; track card.id) {
+      <app-stat-card [card]="card" />
+    }
+  </section>
+
+  <div class="split">
+    <app-panel title="Content library">
+      <app-segmented
+        panel-actions
+        label="Filter by status"
+        [options]="filters"
+        [(value)]="filter"
+      />
+
+      <div class="grid" [class.loading]="library.loading()" [attr.aria-busy]="library.loading()">
+        @for (item of items(); track item.id) {
+          <article class="card">
+            <div class="card-top">
+              <span class="type">
+                <app-icon [name]="typeIcons[item.type]" [size]="13" /> {{ item.type }}
+              </span>
+              <app-badge [tone]="tones[item.status]">{{ item.status }}</app-badge>
+            </div>
+            <h3>{{ item.title }}</h3>
+            <p class="when" [title]="item.updatedAt | date: 'medium'">
+              {{ ago(item.updatedAt) }}
+              @if (item.views > 0) {
+                · {{ item.views | number }} views
+              }
+            </p>
+            <div class="card-foot">
+              <span class="author">
+                <app-avatar [name]="item.author" [size]="22" /> {{ item.author }}
+              </span>
+              <span class="actions">
+                <button
+                  type="button"
+                  class="icon-btn"
+                  aria-label="Edit"
+                  title="Edit"
+                  (click)="editing.set(item)"
+                >
+                  <app-icon name="edit" [size]="14" />
+                </button>
+                <button
+                  type="button"
+                  class="icon-btn danger"
+                  aria-label="Delete"
+                  title="Delete"
+                  (click)="deleting.set(item)"
+                >
+                  <app-icon name="trash" [size]="14" />
+                </button>
+              </span>
+            </div>
+          </article>
+        } @empty {
+          @if (!library.loading()) {
+            <p class="empty">Nothing here yet.</p>
+          }
+        }
+      </div>
+    </app-panel>
+
+    <div class="stack">
+      <app-panel title="Content by type">
+        <app-progress-list [items]="insights.value()?.byType ?? []" />
+      </app-panel>
+
+      <app-panel title="Most viewed">
+        <ol class="top">
+          @for (item of topViewed(); track item.id) {
+            <li>
+              <span class="rank">{{ $index + 1 }}</span>
+              <span class="top-title">{{ item.title }}</span>
+              <span class="meta">{{ item.views | number }}</span>
+            </li>
+          }
+        </ol>
+      </app-panel>
+    </div>
+  </div>
+</div>
+
+<app-new-content-dialog
+  [open]="dialogOpen()"
+  [item]="editing()"
+  [knownAuthors]="authors()"
+  [saving]="saving()"
+  (save)="saveContent($event)"
+  (cancel)="closeDialog()"
+/>
+
+<app-confirm-dialog
+  title="Delete this content?"
+  [message]="deleteMessage()"
+  confirmLabel="Yes, delete"
+  cancelLabel="Keep it"
+  [open]="deleting() !== null"
+  (confirm)="confirmDelete()"
+  (cancel)="deleting.set(null)"
+/>

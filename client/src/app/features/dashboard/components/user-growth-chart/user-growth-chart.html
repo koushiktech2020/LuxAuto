@@ -1,0 +1,112 @@
+<app-panel title="New User Growth" [class.loading]="loading()">
+  <app-segmented panel-actions label="Time range" [options]="periods" [(value)]="period" />
+
+  <ul class="legend">
+    <li><span class="swatch current"></span>This year</li>
+    <li><span class="swatch previous"></span>One year ago</li>
+  </ul>
+
+  <svg
+    [attr.viewBox]="'0 0 ' + width + ' ' + height"
+    role="group"
+    aria-label="New user growth compared with one year ago"
+  >
+    <defs>
+      <linearGradient id="growth-bar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--accent)" stop-opacity="0.6" />
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0.12" />
+      </linearGradient>
+      <linearGradient id="growth-area" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="area-top" />
+        <stop offset="1" class="area-bottom" />
+      </linearGradient>
+      <pattern id="growth-hatch" width="3" height="4" patternUnits="userSpaceOnUse">
+        <rect width="1" height="4" class="hatch" />
+      </pattern>
+      <clipPath id="growth-gold-clip">
+        <rect [attr.x]="margin.left" y="0" [attr.width]="goldWidth()" [attr.height]="height" />
+      </clipPath>
+    </defs>
+
+    @for (tick of ticks(); track tick.key) {
+      <line
+        class="grid"
+        [attr.x1]="margin.left"
+        [attr.x2]="width - margin.right"
+        [attr.y1]="tick.y"
+        [attr.y2]="tick.y"
+      />
+      <text class="axis" text-anchor="end" [attr.x]="margin.left - 10" [attr.y]="tick.y + 4">
+        {{ tick.label }}
+      </text>
+    }
+
+    <path class="area" [attr.d]="totalArea()" />
+    <path class="area hatch-fill" [attr.d]="totalArea()" />
+
+    @for (col of columns(); track col.label) {
+      <rect
+        class="bar"
+        rx="2"
+        [attr.x]="col.cx - col.barWidth / 2"
+        [attr.y]="col.barY"
+        [attr.width]="col.barWidth"
+        [attr.height]="baseline - col.barY"
+      />
+    }
+
+    <path class="line previous" [attr.d]="lastYearLine()" />
+    <path class="line total" [attr.d]="totalLine()" />
+    <path class="line current" clip-path="url(#growth-gold-clip)" [attr.d]="totalLine()" />
+
+    <!-- x axis + hover targets -->
+    @for (col of columns(); track col.label; let i = $index) {
+      <g
+        class="column"
+        tabindex="0"
+        role="img"
+        [attr.aria-label]="col.name + ': ' + col.totalLabel + ' users'"
+        (mouseenter)="activeIndex.set(i)"
+        (focus)="activeIndex.set(i)"
+      >
+        <rect
+          class="hit"
+          [attr.x]="col.bandX"
+          [attr.y]="margin.top"
+          [attr.width]="col.band"
+          [attr.height]="baseline - margin.top"
+        />
+        <text class="axis" text-anchor="middle" [attr.x]="col.cx" [attr.y]="height - 8">
+          {{ col.label }}
+        </text>
+      </g>
+    }
+
+    @if (active(); as point) {
+    <g class="marker" aria-hidden="true">
+      <line
+        [attr.x1]="point.cx"
+        [attr.x2]="point.cx"
+        [attr.y1]="point.totalY"
+        [attr.y2]="baseline"
+      />
+      <circle r="4.5" [attr.cx]="point.cx" [attr.cy]="point.totalY" />
+
+      <rect
+        class="tip-box"
+        rx="8"
+        [attr.x]="tooltip().x"
+        [attr.y]="tooltip().y"
+        [attr.width]="tooltipSize.width"
+        [attr.height]="tooltipSize.height"
+      />
+      <text class="tip-sub" [attr.x]="tooltip().x + 14" [attr.y]="tooltip().y + 16">
+        {{ point.name }}
+      </text>
+      <text class="tip-value" [attr.x]="tooltip().x + 14" [attr.y]="tooltip().y + 34">
+        {{ point.totalLabel }} Users
+      </text>
+    </g>
+    }
+  </svg>
+</app-panel>

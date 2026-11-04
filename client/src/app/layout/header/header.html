@@ -1,0 +1,142 @@
+<h1>{{ title() }}</h1>
+
+<div class="tools">
+  <div class="anchor search-anchor">
+    <form class="search" role="search" (submit)="onSearch($event)">
+      <app-icon name="search" [size]="16" />
+      <input
+        type="search"
+        name="q"
+        placeholder="Search cars, orders, users..."
+        aria-label="Search"
+        autocomplete="off"
+        [value]="query()"
+        (input)="onSearchInput($any($event.target).value)"
+        (focus)="onSearchFocus()"
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    @if (openMenu() === 'search' && query().trim()) {
+      <div class="menu results" role="listbox" aria-label="Search results">
+        @for (result of results(); track result.kind + result.title) {
+          <button type="button" role="option" class="result" (click)="openResult(result)">
+            <span class="n-icon"><app-icon [name]="result.icon" [size]="16" /></span>
+            <span class="n-body">
+              <span class="n-title">{{ result.title }}</span>
+              <span class="n-text">{{ result.subtitle }}</span>
+            </span>
+            <span class="kind">{{ result.kind }}</span>
+          </button>
+        } @empty {
+          @if (searching()) {
+            <p class="empty">Searching…</p>
+          } @else {
+            <p class="empty">No results for “{{ query().trim() }}”.</p>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <app-theme-toggle />
+
+  <!-- Notifications -->
+  <div class="anchor">
+    <button
+      type="button"
+      class="bell"
+      aria-haspopup="true"
+      [attr.aria-expanded]="openMenu() === 'notifications'"
+      [attr.aria-label]="'Notifications, ' + notifications.unreadCount() + ' unread'"
+      (click)="toggleMenu('notifications')"
+    >
+      <app-icon name="bell" [size]="18" />
+      @if (notifications.unreadCount() > 0) {
+        <span class="count">{{ notifications.unreadCount() }}</span>
+      }
+    </button>
+
+    @if (openMenu() === 'notifications') {
+      <div class="menu notifications" role="dialog" aria-label="Notifications">
+        <div class="menu-head">
+          <h2>Notifications</h2>
+          <button
+            type="button"
+            class="link-btn"
+            [disabled]="notifications.unreadCount() === 0"
+            (click)="notifications.markAllRead()"
+          >
+            Mark all as read
+          </button>
+        </div>
+
+        <ul>
+          @for (item of notifications.items(); track item.id) {
+            <li>
+              <button
+                type="button"
+                class="notification"
+                [class.unread]="!item.read"
+                (click)="read(item)"
+              >
+                <span class="n-icon"><app-icon [name]="item.icon" [size]="16" /></span>
+                <span class="n-body">
+                  <span class="n-title">{{ item.title }}</span>
+                  <span class="n-text">{{ item.text }}</span>
+                  <span class="n-time">{{ ago(item.createdAt) }}</span>
+                </span>
+                @if (!item.read) {
+                  <span class="n-dot" aria-label="Unread"></span>
+                }
+              </button>
+            </li>
+          } @empty {
+            <li class="empty">You're all caught up.</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <!-- Admin profile -->
+  <div class="anchor">
+    <button
+      type="button"
+      class="profile"
+      aria-haspopup="menu"
+      [attr.aria-expanded]="openMenu() === 'profile'"
+      (click)="toggleMenu('profile')"
+    >
+      <app-avatar [name]="admin().name" [size]="32" />
+      <span class="name">{{ admin().name }}</span>
+      <app-icon class="caret" name="chevronDown" [size]="14" />
+    </button>
+
+    @if (openMenu() === 'profile') {
+      <div class="menu account" role="menu" aria-label="Account">
+        <div class="who">
+          <app-avatar [name]="admin().name" [size]="40" />
+          <div>
+            <div class="who-name">{{ admin().name }}</div>
+            <div class="who-mail">{{ admin().email }}</div>
+            <div class="who-mail">{{ admin().role }}</div>
+          </div>
+        </div>
+        <a role="menuitem" routerLink="/settings" (click)="closeMenu()">
+          <app-icon name="user" [size]="16" /> My profile
+        </a>
+        <a role="menuitem" routerLink="/settings" (click)="closeMenu()">
+          <app-icon name="settings" [size]="16" /> Settings
+        </a>
+        <a role="menuitem" routerLink="/support" (click)="closeMenu()">
+          <app-icon name="support" [size]="16" /> Help & support
+        </a>
+        <hr />
+        <button type="button" role="menuitem" class="danger" (click)="logout()">
+          <app-icon name="logout" [size]="16" /> Logout
+        </button>
+      </div>
+    }
+  </div>
+</div>

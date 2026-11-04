@@ -1,0 +1,150 @@
+<form class="page" [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <app-page-toolbar subtitle="Manage your profile, dealership details and preferences.">
+    <button type="button" class="btn" [disabled]="refreshing()" (click)="refresh()">
+      <span class="spin-slot" [class.spin]="refreshing()">
+        <app-icon name="refresh" [size]="15" />
+      </span>
+      Refresh
+    </button>
+    <button type="button" class="btn" [disabled]="form.pristine || saving()" (click)="reset()">
+      Discard
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="!ready() || saving()">
+      {{ saving() ? 'Saving…' : 'Save changes' }}
+    </button>
+  </app-page-toolbar>
+
+  <div class="columns">
+    <div class="stack">
+      <app-panel title="Profile" formGroupName="profile">
+        <div class="profile-head">
+          <app-avatar [name]="form.controls.profile.controls.fullName.value || 'Admin'" [size]="56" />
+          <div>
+            <div class="profile-name">{{ form.controls.profile.controls.fullName.value }}</div>
+            <div class="profile-role">{{ roleName() }}</div>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            Full name
+            <input type="text" formControlName="fullName" autocomplete="name" />
+            @if (invalid(form.controls.profile.controls.fullName)) {
+              <span class="error">Name is required.</span>
+            }
+          </label>
+          <label class="field">
+            Email
+            <input type="email" formControlName="email" autocomplete="email" />
+            @if (invalid(form.controls.profile.controls.email)) {
+              <span class="error">
+                {{
+                  form.controls.profile.controls.email.hasError('taken')
+                    ? 'This email is already registered.'
+                    : 'Enter a valid email address.'
+                }}
+              </span>
+            }
+          </label>
+          <label class="field">
+            Phone
+            <input type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
+          </label>
+        </div>
+      </app-panel>
+
+      <app-panel title="Dealership" formGroupName="business">
+        <div class="fields">
+          <label class="field">
+            Business name
+            <input type="text" formControlName="businessName" />
+            @if (invalid(form.controls.business.controls.businessName)) {
+              <span class="error">Business name is required.</span>
+            }
+          </label>
+          <div class="row">
+            <label class="field">
+              Currency
+              <app-combobox
+                selectOnly
+                formControlName="currency"
+                label="Currency"
+                [options]="currencies"
+              />
+            </label>
+            <label class="field">
+              Time zone
+              <app-combobox
+                selectOnly
+                formControlName="timezone"
+                label="Time zone"
+                [options]="timezones()"
+              />
+            </label>
+          </div>
+          @if (ready() && !canEditBusiness()) {
+            <p class="hint">Only team members with full Settings access can change these.</p>
+          }
+        </div>
+      </app-panel>
+    </div>
+
+    <div class="stack">
+      <app-panel title="Notifications" formGroupName="notifications">
+        <ul class="toggles">
+          @for (option of notificationOptions; track option.control) {
+            <li>
+              <label>
+                <span>
+                  <span class="toggle-label">{{ option.label }}</span>
+                  <span class="toggle-hint">{{ option.hint }}</span>
+                </span>
+                <input type="checkbox" class="switch" [formControlName]="option.control" />
+              </label>
+            </li>
+          }
+        </ul>
+      </app-panel>
+
+      <app-panel title="Appearance">
+        <div class="appearance">
+          <span>
+            <span class="toggle-label">Theme</span>
+            <span class="toggle-hint">Applies instantly and is remembered on this device.</span>
+          </span>
+          <app-segmented
+            label="Theme"
+            [options]="themes"
+            [value]="themeService.theme()"
+            (valueChange)="themeService.set($event)"
+          />
+        </div>
+      </app-panel>
+
+      <app-panel title="Security" formGroupName="security">
+        <ul class="toggles">
+          <li>
+            <label>
+              <span>
+                <span class="toggle-label">Two-factor authentication</span>
+                <span class="toggle-hint">Ask for a code when signing in on a new device.</span>
+              </span>
+              <input type="checkbox" class="switch" formControlName="twoFactorEnabled" />
+            </label>
+          </li>
+        </ul>
+        <button type="button" class="btn password" (click)="changingPassword.set(true)">
+          Change password
+        </button>
+      </app-panel>
+    </div>
+  </div>
+</form>
+
+<app-change-password-dialog
+  [open]="changingPassword()"
+  [saving]="passwordSaving()"
+  [refusedCurrent]="refusedPassword()"
+  (save)="changePassword($event)"
+  (cancel)="closePassword()"
+/>

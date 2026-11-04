@@ -1,0 +1,145 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 12px;
+  min-width: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  background: var(--chrome-bg);
+}
+
+/* Full-width row as tall as the page header, so logo, name and the header title sit on one line. */
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: var(--topbar-height, 74px);
+  margin: -18px -12px 10px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--accent);
+  line-height: 0;
+}
+
+.brand-name {
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 500;
+  /* Tight line box + a small bottom pad lifts the (mostly lowercase) word onto the icon's centre line. */
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.collapse {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+
+  &:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+
+  app-icon {
+    transition: transform 0.25s;
+  }
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bottom {
+  margin-top: auto;
+}
+
+.section {
+  margin: 14px 8px 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.86rem;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+
+  &.active {
+    background: linear-gradient(90deg, var(--accent-soft), transparent 90%);
+    box-shadow: inset 0 0 0 1px var(--accent-soft);
+    color: var(--accent-text);
+  }
+}
+
+.logout {
+  color: var(--danger);
+}
+
+/* Collapsed: icons only */
+:host(.collapsed) {
+  .label {
+    display: none;
+  }
+  .brand {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding-inline: 0;
+  }
+  .collapse app-icon {
+    transform: rotate(180deg);
+  }
+  .link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .label {
+    display: none;
+  }
+  .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .collapse {
+    display: none;
+  }
+  .link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}

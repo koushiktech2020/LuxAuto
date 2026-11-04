@@ -1,0 +1,84 @@
+<dialog
+  #dialog
+  aria-labelledby="schedule-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="calendar" [size]="22" /></span>
+      <div>
+        <h2 id="schedule-title">{{ editing() ? 'Edit schedule' : 'Schedule report' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Change when and to whom this report is sent.'
+              : 'Send a report automatically on a regular basis.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field wide">
+        Report
+        <app-combobox selectOnly formControlName="report" label="Report" [options]="reportOptions()" />
+      </label>
+
+      <label class="field">
+        Frequency
+        <app-combobox
+          selectOnly
+          formControlName="frequency"
+          label="Frequency"
+          [options]="frequencies"
+        />
+      </label>
+
+      <label class="field">
+        Status
+        <app-combobox selectOnly formControlName="status" label="Status" [options]="statuses" />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('date')">
+        <span>First run date <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="date"
+          formControlName="date"
+          [min]="editing() ? null : today"
+          [attr.aria-invalid]="invalid('date')"
+        />
+        @if (form.controls.date.touched && form.controls.date.hasError('past')) {
+          <!-- Only this case needs words: the date is filled in but already gone. -->
+          <span class="note-inline">Pick today or a later date</span>
+        }
+      </label>
+
+      <label class="field" [class.invalid]="invalid('time')">
+        <span>Time <span class="req" aria-hidden="true">*</span></span>
+        <input type="time" formControlName="time" [attr.aria-invalid]="invalid('time')" />
+      </label>
+
+      <label class="field wide" [class.invalid]="invalid('recipients')">
+        <span>Recipients <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="recipients"
+          label="Recipients"
+          placeholder="Pick a team or type names / emails"
+          [options]="teams"
+        />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Schedule report' }}
+      </button>
+    </div>
+  </form>
+</dialog>

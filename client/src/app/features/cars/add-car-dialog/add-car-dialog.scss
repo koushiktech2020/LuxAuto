@@ -1,0 +1,88 @@
+dialog {
+  width: min(520px, calc(100vw - 32px));
+  padding: 0;
+  overflow: visible; /* lets the suggestion lists extend past the card */
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+  color: var(--text);
+  box-shadow: var(--shadow);
+
+  &[open] {
+    animation: pop 0.2s ease-out;
+  }
+
+  &::backdrop {
+    background: var(--overlay);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.content {
+  display: grid;
+  gap: 18px;
+  padding: 22px 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  div {
+    flex: 1;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+}
+
+.head-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.note {
+  margin-right: auto;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}

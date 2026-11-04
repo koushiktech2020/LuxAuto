@@ -1,0 +1,145 @@
+:host {
+  display: flex;
+}
+
+app-panel {
+  flex: 1;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  &.current {
+    background: var(--accent);
+  }
+  &.previous {
+    background: var(--text-muted);
+  }
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.area-top {
+  stop-color: var(--text);
+  stop-opacity: 0.16;
+}
+.area-bottom {
+  stop-color: var(--text);
+  stop-opacity: 0;
+}
+.hatch {
+  fill: var(--text);
+  opacity: 0.1;
+}
+
+.grid {
+  stroke: var(--grid);
+  stroke-dasharray: 3 5;
+}
+
+.axis {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.area {
+  fill: url(#growth-area);
+
+  &.hatch-fill {
+    fill: url(#growth-hatch);
+  }
+}
+
+.bar {
+  fill: url(#growth-bar);
+}
+
+.line {
+  fill: none;
+  stroke-linecap: round;
+
+  &.previous {
+    stroke: var(--text-muted);
+    stroke-width: 1.2;
+    opacity: 0.7;
+  }
+  &.total {
+    stroke: var(--text-muted);
+    stroke-width: 1.6;
+  }
+  &.current {
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    filter: drop-shadow(0 0 4px var(--accent-soft));
+  }
+}
+
+.column {
+  outline: none;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.marker {
+  pointer-events: none;
+
+  line {
+    stroke: var(--accent);
+    stroke-width: 1.6;
+  }
+  circle {
+    fill: var(--accent-strong);
+    stroke: var(--surface-1);
+    stroke-width: 2;
+  }
+}
+
+.tip-box {
+  fill: var(--tooltip-bg);
+  stroke: var(--border-strong);
+}
+
+.tip-sub {
+  fill: var(--text-muted);
+  font-size: 10px;
+}
+
+.tip-value {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The old points stay in view, dimmed, while the new period loads. */
+svg {
+  transition: opacity 0.2s;
+}
+
+app-panel.loading svg {
+  opacity: 0.55;
+}

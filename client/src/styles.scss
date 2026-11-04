@@ -1,0 +1,347 @@
+/* Design tokens — dark is the default, light overrides via <html data-theme="light"> */
+:root,
+:root[data-theme='dark'] {
+  --bg-page: #06070a;
+  --bg-shell: #0c0e14;
+  --chrome-bg: transparent; /* sidebar + header */
+  --surface-1: #171b23;
+  --surface-2: #0f1218;
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f3f4f6;
+  --text-muted: #8a909d;
+  --accent: #f2c14e;
+  --accent-strong: #ffd977;
+  --accent-text: #ffd977; /* gold used for text on the surface */
+  --accent-ink: #1a1405; /* text on top of an accent fill */
+  --accent-soft: rgba(242, 193, 78, 0.16);
+  --danger: #ff5c6c;
+  --success: #3ccf7f;
+  --warning: #f5a524;
+  --info: #6c98ff;
+  --grid: rgba(255, 255, 255, 0.07);
+  --bar-top: rgba(255, 255, 255, 0.3);
+  --bar-bottom: rgba(255, 255, 255, 0.04);
+  --lane: rgba(255, 255, 255, 0.04);
+  --tooltip-bg: #22262f;
+  --highlight: rgba(255, 255, 255, 0.06);
+  --card-shadow: none;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --overlay: rgba(3, 4, 8, 0.7);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg-page: #e4e8ef;
+  --bg-shell: #eef1f6;
+  --chrome-bg: #ffffff;
+  --surface-1: #ffffff;
+  --surface-2: #f8f9fc;
+  --surface-hover: rgba(15, 23, 42, 0.05);
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.2);
+  --text: #12151c;
+  --text-muted: #5b6474;
+  --accent: #d69410;
+  --accent-strong: #e8ab2a;
+  --accent-text: #8a5a00;
+  --accent-ink: #1a1405;
+  --accent-soft: rgba(214, 148, 16, 0.16);
+  --danger: #d92d3f;
+  --success: #12875a;
+  --warning: #b56a00;
+  --info: #2f60d8;
+  --grid: rgba(15, 23, 42, 0.1);
+  --bar-top: rgba(15, 23, 42, 0.3);
+  --bar-bottom: rgba(15, 23, 42, 0.05);
+  --lane: rgba(15, 23, 42, 0.045);
+  --tooltip-bg: #ffffff;
+  --highlight: rgba(255, 255, 255, 0);
+  --card-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 20px rgba(16, 24, 40, 0.06);
+  --shadow: 0 24px 60px rgba(30, 41, 59, 0.2);
+  --overlay: rgba(15, 23, 42, 0.45);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Outfit',
+    'Inter',
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(242, 193, 78, 0.12), transparent 70%),
+    radial-gradient(50% 50% at 100% 100%, rgba(99, 102, 241, 0.1), transparent 70%), var(--bg-page);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Shared card look used by <app-panel> and the stat cards */
+.surface {
+  position: relative;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    var(--card-shadow);
+}
+
+/* Small round icon button (more, close, …) */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 500;
+
+  &:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+  }
+}
+
+.btn-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+  font-weight: 500;
+
+  &:hover {
+    filter: brightness(1.08);
+    border-color: var(--danger);
+  }
+}
+
+/* Page layout helpers shared by every feature page */
+.page {
+  display: grid;
+  gap: 16px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+}
+
+@media (max-width: 1180px) {
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .stats-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Form controls */
+.field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.86rem;
+
+    &:focus {
+      outline: 0;
+      border-color: var(--accent);
+    }
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  .error {
+    color: var(--danger);
+    font-size: 0.72rem;
+  }
+
+  /* Invalid fields turn red in place, so nothing around them shifts. */
+  &.invalid {
+    input,
+    select,
+    textarea {
+      border-color: var(--danger);
+    }
+  }
+
+  textarea {
+    min-height: 84px;
+    resize: vertical;
+  }
+}
+
+/* Red asterisk after the label of a required field */
+.req {
+  margin-left: 2px;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* Native checkbox styled as a switch: <input type="checkbox" class="switch" /> */
+.switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    transition:
+      transform 0.2s,
+      background 0.2s;
+  }
+
+  &:checked {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+
+    &::after {
+      transform: translateX(18px);
+      background: var(--accent);
+    }
+  }
+}
+
+/* Spins a wrapped icon while something loads, e.g. <span class="spin"><app-icon .../></span> */
+.spin {
+  display: inline-grid;
+  animation: spin 0.8s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

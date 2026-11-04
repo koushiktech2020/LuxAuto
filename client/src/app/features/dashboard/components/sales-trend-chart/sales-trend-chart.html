@@ -1,0 +1,94 @@
+<app-panel title="Monthly Sales Trend">
+  <app-chart-menu panel-actions [actions]="menuActions" (selected)="onAction($event)" />
+
+  <svg
+    [attr.viewBox]="'0 0 ' + width + ' ' + height"
+    role="group"
+    [attr.aria-label]="'Monthly sales for ' + year()"
+  >
+    <defs>
+      <linearGradient id="sales-bar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="bar-top" />
+        <stop offset="1" class="bar-bottom" />
+      </linearGradient>
+      <linearGradient id="sales-bar-active" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--accent-strong)" />
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0.55" />
+      </linearGradient>
+    </defs>
+
+    @for (tick of ticks(); track tick.value) {
+      <line
+        class="grid"
+        [attr.x1]="margin.left"
+        [attr.x2]="width - margin.right"
+        [attr.y1]="tick.y"
+        [attr.y2]="tick.y"
+      />
+      <text class="axis" text-anchor="end" [attr.x]="margin.left - 10" [attr.y]="tick.y + 4">
+        {{ tick.value }}
+      </text>
+    }
+
+    @for (bar of bars(); track bar.month; let i = $index) {
+      <g
+        class="column"
+        tabindex="0"
+        role="img"
+        [attr.aria-label]="bar.month + ' ' + year() + ': ' + bar.sales + ' sales'"
+        (mouseenter)="activeIndex.set(i)"
+        (focus)="activeIndex.set(i)"
+      >
+        <rect
+          class="lane"
+          [attr.x]="bar.laneX"
+          [attr.y]="margin.top"
+          [attr.width]="bar.laneWidth"
+          [attr.height]="laneHeight"
+        />
+        <rect
+          class="bar"
+          rx="3"
+          [class.active]="i === activeIndex()"
+          [attr.x]="bar.barX"
+          [attr.y]="bar.top"
+          [attr.width]="bar.barWidth"
+          [attr.height]="bar.barHeight"
+        />
+        <text class="axis" text-anchor="middle" [attr.x]="bar.cx" [attr.y]="height - 8">
+          {{ bar.month }}
+        </text>
+      </g>
+    }
+
+    @if (active(); as bar) {
+    <g class="tooltip" aria-hidden="true">
+      <circle r="4.5" [attr.cx]="bar.cx" [attr.cy]="bar.top" />
+      <rect
+        class="tip-card"
+        rx="10"
+        [attr.x]="tooltipX()"
+        [attr.y]="tooltipY()"
+        [attr.width]="tip.width"
+        [attr.height]="tip.height"
+      />
+      <text
+        class="tip-value"
+        text-anchor="middle"
+        [attr.x]="tooltipX() + tip.width / 2"
+        [attr.y]="tooltipY() + 19"
+      >
+        {{ bar.sales }} Sales
+      </text>
+      <text
+        class="tip-sub"
+        text-anchor="middle"
+        [attr.x]="tooltipX() + tip.width / 2"
+        [attr.y]="tooltipY() + 33"
+      >
+        {{ bar.month }} {{ year() }}
+      </text>
+    </g>
+    }
+  </svg>
+</app-panel>

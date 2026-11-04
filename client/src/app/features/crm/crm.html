@@ -1,0 +1,110 @@
+<div class="page">
+  <app-page-toolbar subtitle="Follow every buyer from first enquiry to delivery.">
+    <button type="button" class="btn" [disabled]="refreshing()" (click)="refresh()">
+      <span class="spin-slot" [class.spin]="refreshing()">
+        <app-icon name="refresh" [size]="15" />
+      </span>
+      Refresh
+    </button>
+    <button type="button" class="btn btn-primary" (click)="openNew()">
+      <app-icon name="plus" [size]="15" /> Add lead
+    </button>
+  </app-page-toolbar>
+
+  <section class="stats-row" aria-label="CRM summary">
+    @for (card of stats.value() ?? []; track card.id) {
+      <app-stat-card [card]="card" />
+    }
+  </section>
+
+  <section class="board" aria-label="Sales pipeline" [attr.aria-busy]="refreshing()" #board>
+    @for (stage of view(); track stage.name) {
+      @if (stage.placeholder) {
+        <div class="column-slot" aria-hidden="true"></div>
+      } @else {
+        <div
+          class="column surface"
+          [attr.data-stage]="stage.name"
+          [class.over]="target()?.stage === stage.name"
+        >
+          <header
+            title="Drag to reorder"
+            (pointerdown)="columnDrag.pointerDown($event, stage.name)"
+          >
+            <div class="stage">
+              <h3>{{ stage.name }}</h3>
+              <app-badge [tone]="stage.tone">{{ stage.entries.length }}</app-badge>
+            </div>
+            <span class="total">{{ stage.total | currency: 'USD' : 'symbol' : '1.0-0' }}</span>
+          </header>
+
+          <ul>
+            @for (item of stage.items; track item.key) {
+              @if (item.entry; as entry) {
+                <li class="lead" (pointerdown)="drag.pointerDown($event, entry)">
+                  <div class="who">
+                    <app-avatar [name]="entry.lead.name" [size]="30" />
+                    <div class="id">
+                      <div class="name">{{ entry.lead.name }}</div>
+                      <div class="car">{{ entry.lead.car }}</div>
+                    </div>
+                    <span class="actions">
+                      <button
+                        type="button"
+                        class="icon-btn"
+                        aria-label="Edit"
+                        title="Edit"
+                        (click)="openEdit(entry)"
+                      >
+                        <app-icon name="edit" [size]="13" />
+                      </button>
+                      <button
+                        type="button"
+                        class="icon-btn danger"
+                        aria-label="Delete"
+                        title="Delete"
+                        (click)="deleting.set(entry)"
+                      >
+                        <app-icon name="trash" [size]="13" />
+                      </button>
+                    </span>
+                  </div>
+                  <div class="foot">
+                    <span class="value">
+                      {{ entry.lead.value | currency: 'USD' : 'symbol' : '1.0-0' }}
+                    </span>
+                    <span class="note">
+                      <app-icon name="clock" [size]="12" /> {{ entry.lead.note }}
+                    </span>
+                  </div>
+                </li>
+              } @else {
+                <li class="slot" aria-hidden="true" [style.height.px]="slotHeight()"></li>
+              }
+            }
+          </ul>
+        </div>
+      }
+    }
+  </section>
+</div>
+
+<app-add-lead-dialog
+  [open]="dialogOpen()"
+  [entry]="editing()"
+  [stages]="stageChoices()"
+  [cars]="cars.value() ?? []"
+  [saving]="saving()"
+  (save)="saveLead($event)"
+  (cancel)="closeDialog()"
+/>
+
+<app-confirm-dialog
+  title="Delete this lead?"
+  [message]="deleteMessage()"
+  confirmLabel="Yes, delete"
+  cancelLabel="Keep lead"
+  [open]="deleting() !== null"
+  (confirm)="confirmDelete()"
+  (cancel)="deleting.set(null)"
+/>

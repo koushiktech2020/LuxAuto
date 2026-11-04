@@ -1,0 +1,21 @@
+<div class="shell" [class.collapsed]="collapsed()">
+  <app-sidebar [collapsed]="collapsed()" (toggle)="collapsed.set(!collapsed())" />
+
+  <div class="workspace">
+    <app-header [title]="title()" />
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
+
+<app-confirm-dialog
+  title="Log out of LuxAuto?"
+  message="You will be signed out of the admin panel and any unsaved changes will be lost."
+  confirmLabel="Yes, log out"
+  cancelLabel="Stay signed in"
+  [open]="session.logoutPending()"
+  (confirm)="session.confirmLogout()"
+  (cancel)="session.cancelLogout()"
+/>
+<app-toast-host />

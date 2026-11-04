@@ -1,0 +1,93 @@
+<div class="page">
+  <app-page-toolbar subtitle="Answer customer questions and keep response times low.">
+    <button type="button" class="btn" [disabled]="refreshing()" (click)="refresh()">
+      <span class="spin-slot" [class.spin]="refreshing()">
+        <app-icon name="refresh" [size]="15" />
+      </span>
+      Refresh
+    </button>
+    <button type="button" class="btn btn-primary" (click)="openNew()">
+      <app-icon name="plus" [size]="15" /> New ticket
+    </button>
+  </app-page-toolbar>
+
+  <section class="stats-row" aria-label="Support summary">
+    @for (card of stats.value() ?? []; track card.id) {
+      <app-stat-card [card]="card" />
+    }
+  </section>
+
+  <div class="split">
+    <app-data-table
+      title="Tickets"
+      [rows]="list.rows()"
+      [total]="list.total()"
+      [loading]="list.loading()"
+      [columns]="columns"
+      [searchable]="true"
+      [filterValues]="statuses"
+      [tones]="tones"
+      [pageSize]="6"
+      [editable]="true"
+      [deletable]="true"
+      (requestChange)="list.request.set($event)"
+      (edit)="openEdit($event)"
+      (remove)="deleting.set($event)"
+    />
+
+    <div class="stack">
+      <app-panel title="Contact channels">
+        <ul class="channels">
+          @for (channel of channelList.value() ?? []; track channel.id) {
+            <li>
+              <span class="icon"><app-icon [name]="channel.icon" [size]="17" /></span>
+              <span class="text">
+                <span class="label">{{ channel.label }}</span>
+                <span class="value">{{ channel.value }}</span>
+              </span>
+              <app-badge [tone]="channel.online ? 'success' : 'neutral'">
+                {{ channel.online ? 'Online' : 'Offline' }}
+              </app-badge>
+            </li>
+          }
+        </ul>
+      </app-panel>
+
+      <app-panel title="Support hours">
+        <dl class="hours">
+          <div>
+            <dt>Monday – Friday</dt>
+            <dd>8:00 AM – 8:00 PM</dd>
+          </div>
+          <div>
+            <dt>Saturday</dt>
+            <dd>9:00 AM – 5:00 PM</dd>
+          </div>
+          <div>
+            <dt>Sunday</dt>
+            <dd>Closed</dd>
+          </div>
+        </dl>
+      </app-panel>
+    </div>
+  </div>
+</div>
+
+<app-ticket-dialog
+  [open]="dialogOpen()"
+  [ticket]="editing()"
+  [requesters]="requesters.value() ?? []"
+  [saving]="saving()"
+  (save)="saveTicket($event)"
+  (cancel)="closeDialog()"
+/>
+
+<app-confirm-dialog
+  title="Delete this ticket?"
+  [message]="deleteMessage()"
+  confirmLabel="Yes, delete"
+  cancelLabel="Keep ticket"
+  [open]="deleting() !== null"
+  (confirm)="confirmDelete()"
+  (cancel)="deleting.set(null)"
+/>

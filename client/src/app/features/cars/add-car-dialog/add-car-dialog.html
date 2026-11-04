@@ -1,0 +1,94 @@
+<dialog
+  #dialog
+  aria-labelledby="add-car-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="car" [size]="22" /></span>
+      <div>
+        <h2 id="add-car-title">{{ editing() ? 'Edit car' : 'Add car' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Update the details of this vehicle.'
+              : 'List a new vehicle in your inventory.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field" [class.invalid]="invalid('brand')">
+        <span>Brand <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="brand"
+          label="Brand"
+          placeholder="Search or type a brand"
+          [options]="brandOptions()"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('name')">
+        <span>Model <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="name"
+          placeholder="e.g. 296 GTB"
+          [attr.aria-invalid]="invalid('name')"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('year')">
+        <span
+          >Year ({{ minYear }}–{{ maxYear }}) <span class="req" aria-hidden="true">*</span></span
+        >
+        <input
+          type="number"
+          formControlName="year"
+          [min]="minYear"
+          [max]="maxYear"
+          [attr.aria-invalid]="invalid('year')"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('price')">
+        <span>Price (USD) <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="number"
+          formControlName="price"
+          min="1"
+          placeholder="e.g. 322000"
+          [attr.aria-invalid]="invalid('price')"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('mileage')">
+        <span>Mileage (km) <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="number"
+          formControlName="mileage"
+          min="0"
+          [attr.aria-invalid]="invalid('mileage')"
+        />
+      </label>
+
+      <label class="field">
+        Status
+        <app-combobox selectOnly formControlName="status" label="Status" [options]="statuses" />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Add car' }}
+      </button>
+    </div>
+  </form>
+</dialog>

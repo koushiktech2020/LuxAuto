@@ -1,0 +1,91 @@
+<dialog
+  #dialog
+  aria-labelledby="role-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="roles" [size]="22" /></span>
+      <div>
+        <h2 id="role-title">{{ editing() ? 'Edit role' : 'New role' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Update this role and what it can access.'
+              : 'Name a role and choose what it can access.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field" [class.invalid]="invalid('name')">
+        <span>Role name <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="name"
+          autocomplete="off"
+          placeholder="e.g. Finance Officer"
+          [attr.aria-invalid]="invalid('name')"
+        />
+        @if (form.controls.name.touched && form.controls.name.hasError('taken')) {
+          <!-- Only this case needs words: the name is filled in but already used. -->
+          <span class="note-inline">A role with this name already exists</span>
+        }
+      </label>
+
+      <label class="field">
+        Badge colour
+        <app-combobox selectOnly formControlName="tone" label="Badge colour" [options]="tones" />
+      </label>
+
+      <label class="field wide" [class.invalid]="invalid('description')">
+        <span>Description <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="description"
+          autocomplete="off"
+          placeholder="e.g. Reviews payments and refunds"
+          [attr.aria-invalid]="invalid('description')"
+        />
+      </label>
+    </div>
+
+    <fieldset class="perms">
+      <legend>
+        <span>Permissions</span>
+        <span class="quick">
+          Set all:
+          <button type="button" class="link" (click)="setAll('full')">Full</button>
+          <button type="button" class="link" (click)="setAll('view')">View</button>
+          <button type="button" class="link" (click)="setAll('none')">None</button>
+        </span>
+      </legend>
+      <ul>
+        @for (module of modules(); track module.key) {
+          <li>
+            <span>{{ module.label }}</span>
+            <app-segmented
+              [label]="module.label + ' access'"
+              [options]="accessOptions"
+              [value]="access()[module.key] ?? 'none'"
+              (valueChange)="setAccess(module.key, $event)"
+            />
+          </li>
+        }
+      </ul>
+    </fieldset>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Create role' }}
+      </button>
+    </div>
+  </form>
+</dialog>

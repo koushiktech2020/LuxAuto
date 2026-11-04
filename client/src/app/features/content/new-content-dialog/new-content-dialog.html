@@ -1,0 +1,66 @@
+<dialog
+  #dialog
+  aria-labelledby="new-content-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="content" [size]="22" /></span>
+      <div>
+        <h2 id="new-content-title">{{ editing() ? 'Edit content' : 'New content' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Update this banner, article or page.'
+              : 'Create a banner, article or page for the public website.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field wide" [class.invalid]="invalid('title')">
+        <span>Title <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="title"
+          autocomplete="off"
+          placeholder="e.g. Winter Service Offer"
+          [attr.aria-invalid]="invalid('title')"
+        />
+      </label>
+
+      <label class="field">
+        Type
+        <app-combobox selectOnly formControlName="type" label="Type" [options]="types" />
+      </label>
+
+      <label class="field">
+        Status
+        <app-combobox selectOnly formControlName="status" label="Status" [options]="statuses" />
+      </label>
+
+      <label class="field wide" [class.invalid]="invalid('author')">
+        <span>Author <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="author"
+          label="Author"
+          placeholder="Search or type a name"
+          [options]="authors()"
+        />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Create content' }}
+      </button>
+    </div>
+  </form>
+</dialog>

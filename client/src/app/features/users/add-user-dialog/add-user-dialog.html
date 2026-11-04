@@ -1,0 +1,71 @@
+<dialog
+  #dialog
+  aria-labelledby="add-user-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="users" [size]="22" /></span>
+      <div>
+        <h2 id="add-user-title">{{ editing() ? 'Edit user' : 'Add user' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Update the details of this account.'
+              : 'Create an account for a buyer, seller or dealer.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field" [class.invalid]="invalid('name')">
+        <span>Full name <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="name"
+          autocomplete="off"
+          placeholder="e.g. Aarav Shah"
+          [attr.aria-invalid]="invalid('name')"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('email')">
+        <span>Email <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="email"
+          formControlName="email"
+          autocomplete="off"
+          placeholder="e.g. aarav@mail.example"
+          [attr.aria-invalid]="invalid('email')"
+        />
+        @if (form.controls.email.touched && form.controls.email.hasError('taken')) {
+          <!-- Only this case needs words: the address is valid but already registered. -->
+          <span class="note-inline">This email is already registered</span>
+        }
+      </label>
+
+      <label class="field">
+        Role
+        <app-combobox selectOnly formControlName="role" label="Role" [options]="roles" />
+      </label>
+
+      <label class="field">
+        Status
+        <app-combobox selectOnly formControlName="status" label="Status" [options]="statuses" />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Add user' }}
+      </button>
+    </div>
+  </form>
+</dialog>

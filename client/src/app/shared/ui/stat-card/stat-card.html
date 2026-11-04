@@ -1,0 +1,27 @@
+<header>
+  <h3>{{ card().title }}</h3>
+  <span class="badge"><app-icon [name]="card().icon" [size]="15" /></span>
+</header>
+
+<div class="body">
+  <div>
+    <p class="value">
+      @if (card().display) {
+        {{ card().display }}
+      } @else if (card().format === 'currency') {
+        {{ card().value | currency: 'USD' : 'symbol' : '1.0-0' }}
+      } @else if (card().format === 'percent') {
+        {{ card().value }}%
+      } @else {
+        {{ card().value | number }}
+      }
+    </p>
+    <p class="change">
+      <span [class.negative]="card().change < 0">
+        {{ card().change > 0 ? '+' : '' }}{{ card().change }}%
+      </span>
+      {{ card().caption ?? 'this month' }}
+    </p>
+  </div>
+  <app-sparkline class="spark" [values]="card().trend" />
+</div>

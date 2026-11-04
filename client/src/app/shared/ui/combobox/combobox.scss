@@ -1,0 +1,131 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.box {
+  position: relative;
+}
+
+:host .combo-input {
+  padding-right: 64px;
+}
+
+:host(.select-only) .combo-input {
+  padding-right: 38px;
+  caret-color: transparent;
+  cursor: pointer;
+}
+
+.chevron,
+.clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  transition:
+    color 0.2s,
+    background 0.2s;
+
+  app-icon {
+    transition: transform 0.2s;
+  }
+
+  &:hover {
+    color: var(--text);
+    background: var(--surface-hover);
+  }
+}
+
+.clear {
+  right: 34px;
+  width: 24px;
+  height: 24px;
+}
+
+.chevron {
+  &.open app-icon {
+    transform: rotate(180deg);
+  }
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-height: 224px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface-1);
+  box-shadow: var(--shadow);
+  animation: drop 0.14s ease-out;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.84rem;
+  cursor: pointer;
+
+  &.active {
+    background: var(--surface-hover);
+  }
+
+  &[aria-selected='true'] .text {
+    color: var(--accent-text);
+    font-weight: 500;
+  }
+
+  .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  mark {
+    padding: 0;
+    background: transparent;
+    color: var(--accent-text);
+    font-weight: 600;
+  }
+
+  .hint {
+    flex: none;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+}
+
+.none {
+  margin: 0;
+  padding: 12px 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

@@ -1,0 +1,23 @@
+<app-page-toolbar class="bar" subtitle="How the dealership is doing right now.">
+  <button type="button" class="btn" [disabled]="refreshing()" (click)="refresh()">
+    <span class="spin-slot" [class.spin]="refreshing()">
+      <app-icon name="refresh" [size]="15" />
+    </span>
+    Refresh
+  </button>
+</app-page-toolbar>
+
+<section class="stats" aria-label="Key metrics">
+  @for (card of stats(); track card.id) {
+    <app-stat-card [card]="card" />
+  }
+</section>
+
+<app-sales-trend-chart class="sales" [data]="overview.value()?.monthlySales ?? null" />
+<app-user-growth-chart
+  class="growth"
+  [points]="growth()?.points ?? []"
+  [loading]="growthLoading()"
+  [(period)]="period"
+/>
+<app-top-brands-chart class="brands" [brands]="overview.value()?.topBrands ?? []" />

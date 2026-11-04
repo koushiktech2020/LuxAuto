@@ -1,0 +1,76 @@
+:host {
+  display: flex;
+}
+
+app-panel {
+  flex: 1;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bar-top {
+  stop-color: var(--bar-top);
+}
+.bar-bottom {
+  stop-color: var(--bar-bottom);
+}
+
+.grid {
+  stroke: var(--grid);
+  stroke-dasharray: 3 5;
+}
+
+.axis {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.column {
+  outline: none;
+}
+
+.lane {
+  fill: var(--lane);
+}
+
+.bar {
+  fill: url(#sales-bar);
+  transition: fill 0.2s;
+
+  &.active {
+    fill: url(#sales-bar-active);
+    filter: drop-shadow(0 0 8px var(--accent-soft));
+  }
+}
+
+.tooltip {
+  pointer-events: none;
+
+  circle {
+    fill: var(--accent-strong);
+    stroke: var(--surface-1);
+    stroke-width: 2;
+  }
+}
+
+.tip-card {
+  fill: var(--surface-1);
+  stroke: var(--border-strong);
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.18));
+}
+
+.tip-value {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tip-sub {
+  fill: var(--text-muted);
+  font-size: 10px;
+}

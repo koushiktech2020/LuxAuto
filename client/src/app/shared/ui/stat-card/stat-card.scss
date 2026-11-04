@@ -1,0 +1,81 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Soft golden glow for the featured card */
+:host(.highlighted)::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -40px;
+  width: 170px;
+  height: 130px;
+  background: radial-gradient(closest-side, var(--accent-soft), transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h3 {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 400;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+:host(.highlighted) .badge {
+  color: var(--accent);
+  border-color: var(--accent-soft);
+}
+
+.body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.value {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.change {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+
+  span {
+    color: var(--text);
+  }
+  .negative {
+    color: var(--danger);
+  }
+}
+
+.spark {
+  width: 46%;
+  max-width: 130px;
+}

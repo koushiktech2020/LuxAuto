@@ -1,0 +1,78 @@
+<div class="box">
+  <input
+    type="text"
+    class="combo-input"
+    role="combobox"
+    autocomplete="off"
+    [attr.aria-autocomplete]="selectOnly() ? null : 'list'"
+    [attr.aria-label]="label() || null"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="uid + '-list'"
+    [attr.aria-activedescendant]="open() && active() >= 0 ? uid + '-opt-' + active() : null"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [value]="value()"
+    [readOnly]="selectOnly()"
+    (click)="onInputClick()"
+    (input)="onInput($any($event.target).value)"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+    (keydown)="onKeydown($event)"
+  />
+  @if (value() && !disabled() && !selectOnly()) {
+    <button
+      type="button"
+      class="clear"
+      tabindex="-1"
+      aria-label="Clear"
+      (mousedown)="$event.preventDefault()"
+      (click)="$event.preventDefault(); clear()"
+    >
+      <app-icon name="close" [size]="14" />
+    </button>
+  }
+  <button
+    type="button"
+    class="chevron"
+    tabindex="-1"
+    aria-label="Show options"
+    [class.open]="open()"
+    [disabled]="disabled()"
+    (mousedown)="$event.preventDefault()"
+    (click)="$event.preventDefault(); toggle()"
+  >
+    <app-icon name="chevronDown" [size]="16" />
+  </button>
+
+  @if (open()) {
+    <div class="list" role="listbox" [id]="uid + '-list'">
+      @for (option of filtered(); track option.value; let i = $index) {
+        <div
+          class="option"
+          role="option"
+          [id]="uid + '-opt-' + i"
+          [class.active]="i === active()"
+          [attr.aria-selected]="option.value === value()"
+          (mousedown)="$event.preventDefault()"
+          (mouseenter)="active.set(i)"
+          (click)="$event.preventDefault(); select(option)"
+        >
+          <span class="text">
+            @for (part of parts(option.value); track $index) {
+              @if (part.match) {
+                <mark>{{ part.text }}</mark>
+              } @else {
+                {{ part.text }}
+              }
+            }
+          </span>
+          @if (option.hint) {
+            <span class="hint">{{ option.hint }}</span>
+          }
+        </div>
+      } @empty {
+        <p class="none">No matches. “{{ value().trim() }}” will be used as typed.</p>
+      }
+    </div>
+  }
+</div>

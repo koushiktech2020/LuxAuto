@@ -1,0 +1,31 @@
+{
+  "name": "temp-dashboard",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LuxAuto admin dashboard: Angular client + Express/MongoDB server",
+  "scripts": {
+    "install:client": "npm --prefix client install",
+    "install:server": "npm --prefix server install",
+    "install:all": "npm run install:client && npm run install:server",
+
+    "dev": "node dev.mjs",
+
+    "client": "npm --prefix client run start",
+    "client:build": "npm --prefix client run build",
+    "client:watch": "npm --prefix client run watch",
+    "client:test": "npm --prefix client run test",
+
+    "server": "npm --prefix server run dev",
+    "server:start": "npm --prefix server run start",
+    "server:build": "npm --prefix server run build",
+    "server:test": "npm --prefix server run test",
+    "server:typecheck": "npm --prefix server run typecheck",
+
+    "db:local": "npm --prefix server run db:local",
+    "db:seed": "npm --prefix server run seed",
+    "db:seed:admin": "npm --prefix server run seed:admin",
+    "db:seed:data": "npm --prefix server run seed:data",
+    "db:export": "npm --prefix server run db:export --",
+    "db:indexes": "npm --prefix server run db:indexes"
+  }
+}

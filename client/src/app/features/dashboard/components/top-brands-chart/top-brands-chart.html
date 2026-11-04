@@ -1,0 +1,40 @@
+<app-panel title="Top Performing Brands">
+  <app-chart-menu panel-actions [actions]="menuActions" (selected)="onAction($event)" />
+
+  <svg
+    [attr.viewBox]="'0 0 ' + size + ' ' + size"
+    role="group"
+    aria-label="Share of sales by brand"
+  >
+    @for (bubble of bubbles(); track bubble.name) {
+      <g
+        class="bubble"
+        tabindex="0"
+        role="img"
+        [class.dimmed]="hovered() !== null && hovered() !== bubble.name"
+        [attr.aria-label]="bubble.name + ' ' + bubble.share + ' percent'"
+        (mouseenter)="hovered.set(bubble.name)"
+        (mouseleave)="hovered.set(null)"
+        (focus)="hovered.set(bubble.name)"
+        (blur)="hovered.set(null)"
+      >
+        <circle
+          [attr.cx]="bubble.cx"
+          [attr.cy]="bubble.cy"
+          [attr.r]="bubble.r"
+          [attr.fill]="bubble.color"
+        />
+        <text
+          text-anchor="middle"
+          dominant-baseline="central"
+          [attr.x]="bubble.cx"
+          [attr.y]="bubble.cy"
+          [attr.font-size]="bubble.fontSize"
+          [attr.fill]="bubble.textColor"
+        >
+          {{ bubble.name }} {{ bubble.share }}%
+        </text>
+      </g>
+    }
+  </svg>
+</app-panel>

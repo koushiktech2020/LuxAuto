@@ -1,0 +1,87 @@
+<dialog
+  #dialog
+  aria-labelledby="add-lead-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="crm" [size]="22" /></span>
+      <div>
+        <h2 id="add-lead-title">{{ editing() ? 'Edit lead' : 'Add lead' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Update this buyer or move them to another stage.'
+              : 'Start tracking a new buyer in your pipeline.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field" [class.invalid]="invalid('name')">
+        <span>Lead name <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="name"
+          autocomplete="off"
+          placeholder="e.g. Aarav Shah"
+          [attr.aria-invalid]="invalid('name')"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('car')">
+        <span>Interested in <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="car"
+          label="Interested in"
+          placeholder="Search a car or type one"
+          [options]="carOptions()"
+        />
+      </label>
+
+      <label class="field" [class.invalid]="invalid('value')">
+        <span>Deal value (USD) <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="number"
+          formControlName="value"
+          min="1"
+          placeholder="Filled from the car"
+          [attr.aria-invalid]="invalid('value')"
+        />
+      </label>
+
+      <label class="field">
+        Stage
+        <app-combobox selectOnly formControlName="stage" label="Stage" [options]="stageOptions()" />
+      </label>
+
+      <label class="field">
+        Follow up on
+        <input type="date" formControlName="followUp" />
+      </label>
+
+      <label class="field wide">
+        Note
+        <input
+          type="text"
+          formControlName="note"
+          autocomplete="off"
+          placeholder="e.g. Enquired via website"
+        />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Add lead' }}
+      </button>
+    </div>
+  </form>
+</dialog>

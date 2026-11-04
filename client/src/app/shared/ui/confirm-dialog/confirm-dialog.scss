@@ -1,0 +1,69 @@
+dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+  color: var(--text);
+  box-shadow: var(--shadow);
+
+  &[open] {
+    animation: pop 0.2s ease-out;
+  }
+
+  &::backdrop {
+    background: var(--overlay);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px 24px 22px;
+  text-align: center;
+}
+
+.warning-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+
+  .btn {
+    flex: 1;
+    padding-block: 10px;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}

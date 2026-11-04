@@ -1,0 +1,184 @@
+/* The page fills the area under the header: toolbar and stats keep their height, the board
+   takes the rest, and every column scrolls inside it instead of the whole page. */
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page {
+  flex: 1;
+  min-height: 0;
+  /* On a very short screen the board stops shrinking and the page scrolls instead. */
+  grid-template-rows: auto auto minmax(420px, 1fr);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+
+  /* The column the held card would drop into. */
+  &.over {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-soft);
+  }
+}
+
+/* The header is the handle for dragging the whole column. */
+header {
+  display: grid;
+  gap: 2px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Where the held column will land. */
+.column-slot {
+  border: 1.5px dashed var(--accent);
+  border-radius: 16px;
+  background: var(--accent-soft);
+  animation: slot-in 0.18s ease-out;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+}
+
+.total {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+ul {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 4px 2px 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.lead {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* Where the held card will land. */
+.slot {
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  animation: slot-in 0.18s ease-out;
+}
+
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.id {
+  flex: 1;
+  min-width: 0;
+}
+
+.actions {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+  align-self: flex-start;
+
+  .icon-btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .danger:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+  }
+}
+
+.name {
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.car {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.foot {
+  display: grid;
+  gap: 4px;
+}
+
+.value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.spin-slot {
+  display: inline-grid;
+}

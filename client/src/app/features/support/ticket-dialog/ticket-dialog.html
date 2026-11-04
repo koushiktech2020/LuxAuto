@@ -1,0 +1,79 @@
+<dialog
+  #dialog
+  aria-labelledby="ticket-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="support" [size]="22" /></span>
+      <div>
+        <h2 id="ticket-title">{{ editing() ? 'Edit ticket' : 'New ticket' }}</h2>
+        <p>
+          {{
+            editing() ? 'Editing ' + ticket()?.number : 'The ticket number is given when you save.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field wide" [class.invalid]="invalid('subject')">
+        <span>Subject <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="text"
+          formControlName="subject"
+          autocomplete="off"
+          placeholder="e.g. Cannot upload car photos"
+          [attr.aria-invalid]="invalid('subject')"
+        />
+      </label>
+
+      <label class="field wide" [class.invalid]="invalid('requester')">
+        <span>Requester <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="requester"
+          label="Requester"
+          placeholder="Search or type a name"
+          [options]="requesterOptions()"
+        />
+      </label>
+
+      <label class="field wide" [class.invalid]="invalid('description')">
+        Details
+        <textarea
+          formControlName="description"
+          rows="3"
+          maxlength="2000"
+          placeholder="What does the customer need help with?"
+        ></textarea>
+      </label>
+
+      <label class="field">
+        Priority
+        <app-combobox
+          selectOnly
+          formControlName="priority"
+          label="Priority"
+          [options]="priorities"
+        />
+      </label>
+
+      <label class="field">
+        Status
+        <app-combobox selectOnly formControlName="status" label="Status" [options]="statuses" />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Create ticket' }}
+      </button>
+    </div>
+  </form>
+</dialog>

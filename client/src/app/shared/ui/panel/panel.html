@@ -1,0 +1,9 @@
+<header class="panel-header">
+  <h2>{{ title() }}</h2>
+  <div class="actions">
+    <ng-content select="[panel-actions]" />
+  </div>
+</header>
+<div class="panel-body">
+  <ng-content />
+</div>

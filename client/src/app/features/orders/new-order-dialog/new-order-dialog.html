@@ -1,0 +1,92 @@
+<dialog
+  #dialog
+  aria-labelledby="new-order-title"
+  (click)="onDialogClick($event)"
+  (cancel)="onNativeCancel($event)"
+>
+  <form class="content" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <header>
+      <span class="head-icon"><app-icon name="orders" [size]="22" /></span>
+      <div>
+        <h2 id="new-order-title">{{ editing() ? 'Edit order' : 'New order' }}</h2>
+        <p>
+          {{
+            editing()
+              ? 'Editing ' + order()?.number
+              : 'The order number is assigned when you create it.'
+          }}
+        </p>
+      </div>
+      <button type="button" class="icon-btn" aria-label="Close" (click)="cancel.emit()">
+        <app-icon name="close" [size]="16" />
+      </button>
+    </header>
+
+    <div class="grid">
+      <label class="field" [class.invalid]="invalid('customer')">
+        <span>Customer <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="customer"
+          label="Customer"
+          placeholder="Search or type a name"
+          [options]="customerOptions()"
+        />
+        @if (unknown('customer')) {
+          <span class="note-inline">Pick a customer from the list</span>
+        }
+      </label>
+
+      <label class="field" [class.invalid]="invalid('car')">
+        <span>Car <span class="req" aria-hidden="true">*</span></span>
+        <app-combobox
+          formControlName="car"
+          label="Car"
+          placeholder="Search a car or type one"
+          [options]="carOptions()"
+        />
+        @if (unknown('car')) {
+          <span class="note-inline">Pick a car from the list</span>
+        }
+      </label>
+
+      <label class="field" [class.invalid]="invalid('amount')">
+        <span>Amount (USD) <span class="req" aria-hidden="true">*</span></span>
+        <input
+          type="number"
+          formControlName="amount"
+          min="1"
+          placeholder="Filled from the car"
+          [attr.aria-invalid]="invalid('amount')"
+        />
+      </label>
+
+      <label class="field">
+        Payment
+        <app-combobox selectOnly formControlName="payment" label="Payment" [options]="payments" />
+      </label>
+
+      <label class="field">
+        Status
+        <app-combobox selectOnly formControlName="status" label="Status" [options]="statuses" />
+      </label>
+
+      <label class="field">
+        Sales channel
+        <app-combobox
+          selectOnly
+          formControlName="channel"
+          label="Sales channel"
+          [options]="channels"
+        />
+      </label>
+    </div>
+
+    <div class="buttons">
+      <span class="note"><span class="req" aria-hidden="true">*</span> Required</span>
+      <button type="button" class="btn" (click)="cancel.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : editing() ? 'Save changes' : 'Create order' }}
+      </button>
+    </div>
+  </form>
+</dialog>
