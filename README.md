@@ -15,9 +15,9 @@
 
 <br />
 
-<img src="docs/screenshots/dashboard-dark.png" alt="LuxAuto dashboard in the dark theme: KPI cards, monthly sales trend, user growth and top brands" width="900" />
+<img src="docs/screenshots/dashboard-light.png" alt="LuxAuto dashboard in the light theme: KPI cards, monthly sales trend, user growth and top brands" width="900" />
 
-<sub>The dashboard in the dark theme, with the seeded sample data.</sub>
+<sub>The dashboard in the light theme, with the seeded sample data.</sub>
 
 </div>
 
@@ -53,18 +53,18 @@
 
 ## 📸 Screenshots
 
-Every screenshot below is the real app running on the data from `npm run db:seed -- --volume 150`. Names, cars and amounts are generated demo data.
+Every screenshot below is the real app in the light theme, running on the data from `npm run db:seed -- --volume 150`. Names, cars and amounts are generated demo data.
 
 ### Sign in and dashboard
 
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/login.png" alt="Sign-in page" /></td>
-    <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Dashboard in the light theme" /></td>
+    <td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in the dark theme" /></td>
   </tr>
   <tr>
     <td align="center"><b>Sign in</b><br />Team accounts only. Login and refresh are rate limited.</td>
-    <td align="center"><b>Dashboard (light theme)</b><br />Same page as the hero image. The theme toggle is in the header and the choice is remembered.</td>
+    <td align="center"><b>Dashboard (dark theme)</b><br />Same page as the hero image. The theme toggle is in the header and the choice is remembered.</td>
   </tr>
 </table>
 
