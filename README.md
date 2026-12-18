@@ -60,11 +60,11 @@ Every screenshot below is the real app in the light theme, running on the data f
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/login.png" alt="Sign-in page" /></td>
-    <td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in the dark theme" /></td>
+    <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Dashboard in the light theme" /></td>
   </tr>
   <tr>
     <td align="center"><b>Sign in</b><br />Team accounts only. Login and refresh are rate limited.</td>
-    <td align="center"><b>Dashboard (dark theme)</b><br />Same page as the hero image. The theme toggle is in the header and the choice is remembered.</td>
+    <td align="center"><b>Dashboard</b><br />Same page as the hero image. The theme toggle is in the header and the choice is remembered.</td>
   </tr>
 </table>
 
