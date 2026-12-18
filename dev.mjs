@@ -10,7 +10,7 @@ import { spawn, spawnSync } from 'node:child_process';
 
 const SERVICES = {
   server: { command: 'npm --prefix server run dev', color: 36 },
-  client: { command: 'npm --prefix client run start', color: 35 },
+  client: { command: 'npm --prefix client-portal run start', color: 35 },
 };
 
 const children = [];

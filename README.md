@@ -199,7 +199,7 @@ One terminal, one <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop both. Output is colour-ta
 
 Sign in with `admin@luxauto.example` (or your `SEED_ADMIN_EMAIL`) and the seeded password.
 
-> The Angular dev server proxies `/api` to the API on port 4000 ([client/proxy.conf.json](client/proxy.conf.json)), so there are no CORS headaches in development.
+> The Angular dev server proxies `/api` to the API on port 4000 ([client-portal/proxy.conf.json](client-portal/proxy.conf.json)), so there are no CORS headaches in development.
 
 ---
 
@@ -236,7 +236,7 @@ npm run db:export -- --format csv          # spreadsheet-friendly export
 
 ```
 temp_dashboard/
-├── client/                     Angular app
+├── client-portal/              Angular app
 │   └── src/app/
 │       ├── core/               API layer, auth (guard + interceptor), session, theme, toasts
 │       ├── layout/             shell, sidebar, header (global search, notifications)
@@ -311,7 +311,7 @@ sequenceDiagram
     Note over B,A: If an already-used refresh token is replayed,<br/>the whole session chain is revoked.
 ```
 
-The client's [auth interceptor](client/src/app/core/auth/auth.interceptor.ts) handles the 401, the refresh and the retry (steps 8 to 13) transparently, so a user never notices an expired token. If the refresh itself is refused, the user is sent to the login page.
+The client's [auth interceptor](client-portal/src/app/core/auth/auth.interceptor.ts) handles the 401, the refresh and the retry (steps 8 to 13) transparently, so a user never notices an expired token. If the refresh itself is refused, the user is sent to the login page.
 
 **How a permission is checked**
 
@@ -369,7 +369,7 @@ The server tests spin up a throwaway MongoDB, so no database setup is needed.
 
 - **API reference** (endpoints, auth flow, error codes, seeding, export, configuration): [server/README.md](server/README.md)
 - **Environment variables**: [server/.env.example](server/.env.example)
-- **Angular CLI notes**: [client/README.md](client/README.md)
+- **Angular CLI notes**: [client-portal/README.md](client-portal/README.md)
 
 ---
 

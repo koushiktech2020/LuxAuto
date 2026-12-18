@@ -4,16 +4,16 @@
   "private": true,
   "description": "LuxAuto admin dashboard: Angular client + Express/MongoDB server",
   "scripts": {
-    "install:client": "npm --prefix client install",
+    "install:client": "npm --prefix client-portal install",
     "install:server": "npm --prefix server install",
     "install:all": "npm run install:client && npm run install:server",
 
     "dev": "node dev.mjs",
 
-    "client": "npm --prefix client run start",
-    "client:build": "npm --prefix client run build",
-    "client:watch": "npm --prefix client run watch",
-    "client:test": "npm --prefix client run test",
+    "client": "npm --prefix client-portal run start",
+    "client:build": "npm --prefix client-portal run build",
+    "client:watch": "npm --prefix client-portal run watch",
+    "client:test": "npm --prefix client-portal run test",
 
     "server": "npm --prefix server run dev",
     "server:start": "npm --prefix server run start",
